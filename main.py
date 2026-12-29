@@ -226,24 +226,43 @@ def draw_background(rng):
 
 
 def draw_cat_dent(cx, cy):
-    fill_ellipse(cx, cy, 120, 54, SOFA_DEEP)
-    fill_ellipse(cx, cy + 5, 110, 47, SOFA_DARK)
-    fill_ellipse(cx - 6, cy + 7, 74, 31, (56, 86, 80))
-    fill_circle(cx + 64, cy - 6, 31, (56, 86, 80))
-    fill_polygon([(cx + 40, cy - 26), (cx + 47, cy - 52), (cx + 64, cy - 30)], (56, 86, 80))
-    fill_polygon([(cx + 68, cy - 32), (cx + 88, cy - 52), (cx + 92, cy - 24)], (56, 86, 80))
-    fill_ellipse(cx + 16, cy + 16, 20, 9, (66, 99, 93))
-    fill_ellipse(cx + 46, cy + 18, 16, 8, (66, 99, 93))
-    draw_arc(cx, cy, 110, 47, 185, 355, SOFA_DEEP, 9)
-    draw_arc(cx, cy + 2, 104, 44, 18, 165, SOFA_LIGHT, 6)
-    draw_arc(cx - 8, cy + 8, 62, 24, 200, 330, (38, 62, 58), 4, 0.8)
+    # The imprint of the cat that "never sat here": a rounded seat hollow in the
+    # shape of a sitting cat -- body oval, two ear peaks, a tail notch -- pressed
+    # into the cushion, with a bright crushed-cream rim so it reads at a glance.
+    body = (56, 86, 80)
+    fill_ellipse(cx, cy + 6, 126, 56, (150, 182, 168))          # crushed rim, lit
+    fill_ellipse(cx, cy + 2, 118, 50, SOFA_DEEP)
+    fill_ellipse(cx, cy + 8, 104, 42, SOFA_DARK)
+    fill_ellipse(cx - 8, cy + 10, 70, 28, body)
+    fill_ellipse(cx + 60, cy - 2, 34, 26, body)                  # head
+    fill_polygon([(cx + 38, cy - 24), (cx + 44, cy - 56), (cx + 64, cy - 30)], body)
+    fill_polygon([(cx + 68, cy - 30), (cx + 88, cy - 56), (cx + 94, cy - 24)], body)
+    fill_ellipse(cx + 120, cy + 18, 30, 14, body)                # tail bump
+    fill_polygon([(cx + 96, cy + 22), (cx + 136, cy + 6), (cx + 140, cy + 22)], body)
+    fill_ellipse(cx + 14, cy + 18, 18, 8, (66, 99, 93))
+    fill_ellipse(cx + 46, cy + 20, 14, 7, (66, 99, 93))
+    draw_arc(cx, cy + 4, 116, 50, 190, 352, (184, 210, 194), 10)  # near rim catches light
+    draw_arc(cx, cy + 8, 106, 42, 20, 160, (34, 56, 52), 7)      # far rim in shadow
+    draw_arc(cx + 2, cy - 8, 60, 20, 205, 335, (38, 62, 58), 4, 0.8)
 
 
 def draw_claw_band(x, y, n=3):
     for i in range(n):
-        draw_line(x + i * 16, y, x + i * 16 + 44, y - 32, (30, 50, 47), 8)
+        draw_line(x + i * 16, y, x + i * 16 + 44, y - 32, (26, 44, 41), 10)
         draw_line(x + i * 16 + 2, y - 2, x + i * 16 + 44, y - 33, CREAM, 3, 0.95)
-        draw_line(x + i * 16 + 40, y - 10, x + i * 16 + 58, y - 30, CREAM, 3, 0.9)
+        draw_line(x + i * 16 + 37, y - 14, x + i * 16 + 56, y - 30, STUFFING, 5, 0.95)
+        draw_line(x + i * 16 + 30, y - 6, x + i * 16 + 44, y - 18, STUFFING, 4, 0.9)
+
+
+def draw_stuffing(cx, cy, scale=1.0):
+    # A bright handful of polyfill bursting out of the scratch band.
+    blobs = [(-22, 4, 15), (-4, -8, 17), (14, 2, 16), (28, 12, 12), (0, 12, 14)]
+    for dx, dy, r in blobs:
+        fill_circle(cx + dx * scale, cy + dy * scale, r * scale, STUFFING)
+    for dx, dy, r in [(-10, 0, 7), (8, -2, 6)]:
+        fill_circle(cx + dx * scale, cy + dy * scale, r * scale, (252, 245, 222))
+    draw_line(cx - 26 * scale, cy + 16 * scale, cx - 34 * scale, cy + 26 * scale, (120, 154, 142), 3)
+    draw_line(cx + 22 * scale, cy + 18 * scale, cx + 30 * scale, cy + 28 * scale, (120, 154, 142), 3)
 
 
 def draw_sofa(rng):
@@ -281,6 +300,9 @@ def draw_sofa(rng):
     draw_claw_band(372, 736, 3)
     draw_claw_band(590, 720, 3)
     draw_claw_band(176, 660, 3)
+    draw_stuffing(400, 700, 1.35)
+    draw_stuffing(636, 698, 1.0)
+    draw_stuffing(220, 652, 0.95)
     draw_fur_tuft(540, 578, 0.8, CAT, rng)
     draw_fur_tuft(708, 640, 0.7, CAT_CREAM, rng)
     draw_fur_tuft(190, 545, 0.75, CAT, rng)
