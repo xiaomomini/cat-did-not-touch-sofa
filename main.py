@@ -349,12 +349,13 @@ def draw_cat(rng):
     fill_ellipse(832, 704, 41, 30, CAT_CREAM)
     fill_ellipse(898, 704, 41, 30, CAT_CREAM)
     fill_ellipse(865, 716, 37, 27, CAT_CREAM)
+    # gaze: pupils slightly off-centre, so the cat looks away from the sofa
     for ex in (828, 902):
         ey = 646 if ex == 828 else 654
         fill_ellipse(ex, ey, 24, 28, (246, 240, 214))
         fill_ellipse(ex, ey, 19, 24, (96, 144, 98))
-        fill_ellipse(ex - 3, ey, 7, 19, (24, 20, 18))
-        fill_circle(ex - 8, ey - 11, 5, (255, 255, 250))
+        fill_ellipse(ex + 2, ey, 7, 19, (24, 20, 18))
+        fill_circle(ex - 3, ey - 11, 5, (255, 255, 250))
         draw_arc(ex, ey - 2, 24, 27, 195, 345, CAT_STRIPE, 5)
         draw_arc(ex - 4, ey - 38, 27, 13, 205, 335, CAT_STRIPE, 4)
     fill_polygon([(849, 689), (881, 689), (865, 707)], PINK_DARK)
