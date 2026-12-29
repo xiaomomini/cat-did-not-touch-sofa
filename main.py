@@ -226,33 +226,29 @@ def draw_background(rng):
 
 
 def draw_cat_dent(cx, cy):
-    # The seat cushion keeps the imprint of a cat that never sat here.
-    # Built from soft fabric shapes rather than a dark hole: a body hollow,
-    # a head with two ear peaks and a tail tip, slight inner shade only.
-    body = (104, 148, 128)
-    head = (116, 160, 138)
-    deep = (84, 124, 108)
-    cuff = (186, 214, 196)
-    # soft rim: the cushion fabric creases outward around the pressure
-    fill_ellipse(cx - 6, cy + 6, 112, 54, body)
-    draw_arc(cx - 6, cy + 10, 108, 50, 15, 165, cuff, 8, 0.7)
-    draw_arc(cx - 6, cy + 10, 100, 44, 190, 348, cuff, 5, 0.55)
-    # body top-lit, hollow below
-    fill_ellipse(cx - 10, cy + 2, 96, 38, head)
-    fill_ellipse(cx - 12, cy + 14, 80, 30, deep)
-    # head + two ear peaks at the right end of the print
-    fill_ellipse(cx + 52, cy - 16, 36, 34, head)
-    fill_polygon([(cx + 30, cy - 38), (cx + 38, cy - 78), (cx + 62, cy - 42)], head)
-    fill_polygon([(cx + 66, cy - 42), (cx + 86, cy - 78), (cx + 94, cy - 34)], head)
-    fill_ellipse(cx + 52, cy - 14, 18, 18, deep)
-    # tail tip curling round the right, thin and clear
-    draw_polyline([(cx + 92, cy + 12), (cx + 118, cy + 22), (cx + 104, cy + 42),
-                   (cx + 54, cy + 46), (cx - 4, cy + 46), (cx - 60, cy + 38)], head, 20)
-    draw_polyline([(cx + 96, cy + 14), (cx + 112, cy + 22), (cx + 100, cy + 38),
-                   (cx + 54, cy + 42), (cx - 4, cy + 42)], deep, 8, 0.5)
-    # two little whisker dimples / paw presses on the near edge
-    draw_line(cx + 24, cy + 8, cx + 46, cy + 16, cuff, 3, 0.6)
-    draw_line(cx + 26, cy + 20, cx + 48, cy + 26, cuff, 3, 0.5)
+    # The cushion holds the whole imprint of a cat that never sat here:
+    # body hollow, head with two ear peaks, and a clear tail curling out.
+    # Slightly deeper teal than the cushion so the silhouette separates, with
+    # a lit rim on the near side where the fabric folds in.
+    body = (84, 122, 108)
+    head = (92, 132, 116)
+    deep = (62, 98, 88)
+    cuff = (196, 222, 204)
+    # body hollow
+    fill_ellipse(cx - 8, cy + 4, 96, 44, body)
+    fill_ellipse(cx - 10, cy + 14, 78, 30, deep)
+    # head with two ears at the right end
+    fill_ellipse(cx + 54, cy - 18, 38, 36, head)
+    fill_polygon([(cx + 28, cy - 40), (cx + 36, cy - 84), (cx + 64, cy - 44)], head)
+    fill_polygon([(cx + 64, cy - 44), (cx + 88, cy - 84), (cx + 96, cy - 34)], head)
+    fill_ellipse(cx + 54, cy - 12, 18, 16, deep)
+    # tail: a distinct tapered stroke sweeping right then curling down and left
+    draw_polyline([(cx + 88, cy + 20), (cx + 126, cy + 24), (cx + 130, cy + 48),
+                   (cx + 96, cy + 60), (cx + 44, cy + 58)], body, 16)
+    draw_polyline([(cx + 126, cy + 26), (cx + 128, cy + 44), (cx + 96, cy + 54)], deep, 6, 0.6)
+    # lit rim: near lower edge plus left edge of the body hollow
+    draw_arc(cx - 8, cy + 8, 96, 46, 20, 160, cuff, 7, 0.75)
+    draw_arc(cx - 8, cy + 8, 92, 42, 190, 330, cuff, 5, 0.5)
 
 
 def draw_claw_band(x, y, n=3):
