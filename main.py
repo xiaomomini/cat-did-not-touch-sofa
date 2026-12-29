@@ -241,8 +241,9 @@ def draw_cat_dent(cx, cy):
 
 def draw_claw_band(x, y, n=3):
     for i in range(n):
-        draw_line(x + i * 14, y, x + i * 14 + 34, y - 26, SOFA_DEEP, 5)
-        draw_line(x + i * 14 + 30, y - 8, x + i * 14 + 46, y - 24, CREAM, 2, 0.8)
+        draw_line(x + i * 16, y, x + i * 16 + 44, y - 32, (30, 50, 47), 8)
+        draw_line(x + i * 16 + 2, y - 2, x + i * 16 + 44, y - 33, CREAM, 3, 0.95)
+        draw_line(x + i * 16 + 40, y - 10, x + i * 16 + 58, y - 30, CREAM, 3, 0.9)
 
 
 def draw_sofa(rng):
@@ -276,10 +277,10 @@ def draw_sofa(rng):
         fill_ellipse(ax, 488, 48, 16, (142, 176, 164), 0.6)
     draw_polyline([(256, 525), (262, 640), (258, 735)], SOFA_DEEP, 6)
     draw_polyline([(764, 525), (758, 640), (762, 735)], SOFA_DEEP, 6)
-    draw_claw_band(296, 706)
-    draw_claw_band(356, 716)
-    draw_claw_band(598, 702)
-    draw_claw_band(176, 640)
+    draw_claw_band(300, 720, 4)
+    draw_claw_band(372, 736, 3)
+    draw_claw_band(590, 720, 3)
+    draw_claw_band(176, 660, 3)
     draw_fur_tuft(540, 578, 0.8, CAT, rng)
     draw_fur_tuft(708, 640, 0.7, CAT_CREAM, rng)
     draw_fur_tuft(190, 545, 0.75, CAT, rng)
