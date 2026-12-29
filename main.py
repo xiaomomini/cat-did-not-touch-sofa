@@ -226,24 +226,26 @@ def draw_background(rng):
 
 
 def draw_cat_dent(cx, cy):
-    # The imprint of the cat that "never sat here": a rounded seat hollow in the
-    # shape of a sitting cat -- body oval, two ear peaks, a tail notch -- pressed
-    # into the cushion, with a bright crushed-cream rim so it reads at a glance.
-    body = (56, 86, 80)
-    fill_ellipse(cx, cy + 6, 126, 56, (150, 182, 168))          # crushed rim, lit
-    fill_ellipse(cx, cy + 2, 118, 50, SOFA_DEEP)
-    fill_ellipse(cx, cy + 8, 104, 42, SOFA_DARK)
-    fill_ellipse(cx - 8, cy + 10, 70, 28, body)
-    fill_ellipse(cx + 60, cy - 2, 34, 26, body)                  # head
-    fill_polygon([(cx + 38, cy - 24), (cx + 44, cy - 56), (cx + 64, cy - 30)], body)
-    fill_polygon([(cx + 68, cy - 30), (cx + 88, cy - 56), (cx + 94, cy - 24)], body)
-    fill_ellipse(cx + 120, cy + 18, 30, 14, body)                # tail bump
-    fill_polygon([(cx + 96, cy + 22), (cx + 136, cy + 6), (cx + 140, cy + 22)], body)
-    fill_ellipse(cx + 14, cy + 18, 18, 8, (66, 99, 93))
-    fill_ellipse(cx + 46, cy + 20, 14, 7, (66, 99, 93))
-    draw_arc(cx, cy + 4, 116, 50, 190, 352, (184, 210, 194), 10)  # near rim catches light
-    draw_arc(cx, cy + 8, 106, 42, 20, 160, (34, 56, 52), 7)      # far rim in shadow
-    draw_arc(cx + 2, cy - 8, 60, 20, 205, 335, (38, 62, 58), 4, 0.8)
+    # A big, high-contrast crescent: the dented-down seat where a cat sat.
+    # One continuous dark silhouette -- round body hollow, two sharp ear points,
+    # a tail lobe -- with a bright cream rim on the near edge.
+    body = (44, 72, 67)
+    # lit crushed rim behind the shape
+    fill_ellipse(cx, cy + 10, 134, 60, (176, 204, 186))
+    # body hollow (wide, low)
+    fill_ellipse(cx - 6, cy + 2, 112, 48, body)
+    # head + ears, top right of the hollow
+    fill_ellipse(cx + 58, cy - 8, 46, 40, body)
+    fill_polygon([(cx + 22, cy - 30), (cx + 30, cy - 76), (cx + 58, cy - 40)], body)
+    fill_polygon([(cx + 62, cy - 40), (cx + 88, cy - 76), (cx + 96, cy - 28)], body)
+    # tail lobe, curling right
+    fill_polygon([(cx + 92, cy + 10), (cx + 142, cy - 6), (cx + 148, cy + 26), (cx + 96, cy + 34)], body)
+    # inner shadow accents for depth
+    fill_ellipse(cx - 14, cy + 4, 62, 24, (34, 56, 52))
+    fill_ellipse(cx + 56, cy - 4, 24, 20, (34, 56, 52))
+    # bright near rim + dark far rim
+    draw_arc(cx, cy + 8, 118, 50, 185, 355, (206, 226, 208), 11)
+    draw_arc(cx, cy + 10, 112, 46, 20, 160, (30, 50, 47), 8)
 
 
 def draw_claw_band(x, y, n=3):
