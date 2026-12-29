@@ -411,14 +411,13 @@ def main():
     draw_sofa(rng)
     draw_cat(rng)
     finish_image(rng)
-    out_dir = os.environ.get("ENTRY_OUTPUT_DIR") or "."
+    out_dir = os.environ.get("ENTRY_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
     data = encode_png()
-    for name in ("cat_beside_dented_sofa.png", "output.png"):
-        path = os.path.join(out_dir, name)
-        with open(path, "wb") as f:
-            f.write(data)
-        print("wrote %s (%d bytes)" % (path, len(data)))
+    path = os.path.join(out_dir, "entry.png")
+    with open(path, "wb") as f:
+        f.write(data)
+    print("wrote %s (%d bytes)" % (path, len(data)))
 
 
 if __name__ == "__main__":
