@@ -251,7 +251,7 @@ def draw_cat_dent(cx, cy):
     draw_line(cx + 20, cy - 20, cx + 40, cy - 34, cuff, 3, 0.7)
     draw_line(cx + 26, cy - 14, cx + 46, cy - 28, cuff, 3, 0.7)
     # lit rim: near lower edge plus left edge of the body hollow
-    draw_arc(cx - 8, cy + 8, 96, 46, 20, 160, cuff, 7, 0.75)
+    draw_arc(cx - 8, cy + 8, 96, 46, 20, 160, cuff, 7, 0.85)
     draw_arc(cx - 8, cy + 8, 92, 42, 190, 330, cuff, 5, 0.5)
 
 
