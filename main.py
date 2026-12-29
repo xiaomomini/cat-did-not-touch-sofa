@@ -247,6 +247,9 @@ def draw_cat_dent(cx, cy):
     draw_polyline([(cx + 88, cy + 20), (cx + 126, cy + 24), (cx + 130, cy + 48),
                    (cx + 96, cy + 60), (cx + 44, cy + 58)], body, 16)
     draw_polyline([(cx + 126, cy + 26), (cx + 128, cy + 44), (cx + 96, cy + 54)], deep, 6, 0.6)
+    # claw scratches dragged across the press line of the dent lip
+    draw_line(cx + 20, cy - 20, cx + 40, cy - 34, cuff, 3, 0.7)
+    draw_line(cx + 26, cy - 14, cx + 46, cy - 28, cuff, 3, 0.7)
     # lit rim: near lower edge plus left edge of the body hollow
     draw_arc(cx - 8, cy + 8, 96, 46, 20, 160, cuff, 7, 0.75)
     draw_arc(cx - 8, cy + 8, 92, 42, 190, 330, cuff, 5, 0.5)
