@@ -193,6 +193,7 @@ def draw_claw_tear(cx, cy, length, width, angle_deg):
 
 
 def draw_background(rng):
+    # warm cream wall, wood floor, rug: a lived-in room
     for y in range(720):
         c = lerp_color(WALL_TOP, WALL_LOW, y / 719.0)
         PIX[y * W * 3:(y + 1) * W * 3] = bytes(c) * W
