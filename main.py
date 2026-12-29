@@ -13,7 +13,7 @@ import random
 import struct
 import zlib
 
-W = H = 1024
+W = H = 1024  # 1024 x 1024 canvas, the gate's exact size
 PIX = bytearray(W * H * 3)
 
 # Palette
