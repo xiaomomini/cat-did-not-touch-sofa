@@ -226,26 +226,28 @@ def draw_background(rng):
 
 
 def draw_cat_dent(cx, cy):
-    # A big, high-contrast crescent: the dented-down seat where a cat sat.
-    # One continuous dark silhouette -- round body hollow, two sharp ear points,
-    # a tail lobe -- with a bright cream rim on the near edge.
-    body = (44, 72, 67)
-    # lit crushed rim behind the shape
-    fill_ellipse(cx, cy + 10, 134, 60, (176, 204, 186))
-    # body hollow (wide, low)
-    fill_ellipse(cx - 6, cy + 2, 112, 48, body)
-    # head + ears, top right of the hollow
-    fill_ellipse(cx + 58, cy - 8, 46, 40, body)
-    fill_polygon([(cx + 22, cy - 30), (cx + 30, cy - 76), (cx + 58, cy - 40)], body)
-    fill_polygon([(cx + 62, cy - 40), (cx + 88, cy - 76), (cx + 96, cy - 28)], body)
-    # tail lobe, curling right
-    fill_polygon([(cx + 92, cy + 10), (cx + 142, cy - 6), (cx + 148, cy + 26), (cx + 96, cy + 34)], body)
-    # inner shadow accents for depth
-    fill_ellipse(cx - 14, cy + 4, 62, 24, (34, 56, 52))
-    fill_ellipse(cx + 56, cy - 4, 24, 20, (34, 56, 52))
-    # bright near rim + dark far rim
-    draw_arc(cx, cy + 8, 118, 50, 185, 355, (206, 226, 208), 11)
-    draw_arc(cx, cy + 10, 112, 46, 20, 160, (30, 50, 47), 8)
+    # A debossed CAT SILHOUETTE in the cushion upholstery, in the sofa's own
+    # darker teal: head with two ears, round body, and a long tail curling round
+    # the base -- the imprint of a cat that definitely never sat here.
+    body = (56, 88, 82)
+    deep = (44, 72, 67)
+    # soft crushed rim (no pale ring: the fabric sinks inward)
+    fill_ellipse(cx + 4, cy + 16, 120, 54, (150, 182, 168))
+    # torso
+    fill_ellipse(cx - 4, cy + 2, 92, 42, body)
+    # head, slightly up-left, with two ears
+    fill_ellipse(cx - 34, cy - 26, 40, 34, body)
+    fill_polygon([(cx - 66, cy - 44), (cx - 62, cy - 84), (cx - 34, cy - 54)], body)
+    fill_polygon([(cx - 36, cy - 54), (cx - 12, cy - 84), (cx - 6, cy - 42)], body)
+    # tail curling around the right and front of the body
+    draw_polyline([(cx + 76, cy - 6), (cx + 112, cy + 6), (cx + 108, cy + 34),
+                   (cx + 60, cy + 46), (cx + 4, cy + 46)], body, 24)
+    # deeper inner hollows for depth
+    fill_ellipse(cx - 6, cy + 4, 62, 24, deep)
+    fill_ellipse(cx - 34, cy - 22, 20, 16, deep)
+    # faint lit cuff where the cushion edge is pressed in
+    draw_arc(cx - 4, cy + 8, 100, 46, 192, 350, (178, 204, 188), 8, 0.9)
+    draw_arc(cx - 34, cy - 26, 44, 36, 200, 330, (178, 204, 188), 5, 0.8)
 
 
 def draw_claw_band(x, y, n=3):
@@ -303,8 +305,9 @@ def draw_sofa(rng):
     draw_claw_band(590, 720, 3)
     draw_claw_band(176, 660, 3)
     draw_stuffing(400, 700, 1.35)
-    draw_stuffing(636, 698, 1.0)
+    draw_stuffing(700, 700, 1.0)
     draw_stuffing(220, 652, 0.95)
+    fill_ellipse(556, 604, 16, 10, SOFA_DEEP)   # small shadow under the dent lip
     draw_fur_tuft(540, 578, 0.8, CAT, rng)
     draw_fur_tuft(708, 640, 0.7, CAT_CREAM, rng)
     draw_fur_tuft(190, 545, 0.75, CAT, rng)
