@@ -230,12 +230,12 @@ def draw_cat_dent(cx, cy):
     # One connected silhouette -- round body, head with two ear points, tail
     # curling forward around the base. Darker teal than the cushion, softly
     # rimmed where the fabric sinks, no ring, no hole.
-    body = (44, 74, 68)
-    deep = (32, 56, 52)
+    body = (62, 96, 88)
+    deep = (50, 82, 76)
     cuff = (170, 200, 184)
     # soft sunk cuff following the whole cat outline
     draw_polyline([(cx - 78, cy + 26), (cx + 64, cy + 26), (cx + 104, cy + 10),
-                   (cx + 96, cy - 18), (cx + 62, cy - 30)], cuff, 20, 0.35)
+                   (cx + 96, cy - 18), (cx + 62, cy - 30)], cuff, 20, 0.2)
     fill_ellipse(cx - 10, cy + 4, 84, 42, body)                  # body
     fill_ellipse(cx + 2, cy - 14, 58, 30, body)                  # back / haunch
     fill_ellipse(cx + 52, cy - 20, 34, 32, body)                 # head
