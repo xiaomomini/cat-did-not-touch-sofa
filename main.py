@@ -239,6 +239,12 @@ def draw_cat_dent(cx, cy):
     draw_arc(cx - 8, cy + 8, 62, 24, 200, 330, (38, 62, 58), 4, 0.8)
 
 
+def draw_claw_band(x, y, n=3):
+    for i in range(n):
+        draw_line(x + i * 14, y, x + i * 14 + 34, y - 26, SOFA_DEEP, 5)
+        draw_line(x + i * 14 + 30, y - 8, x + i * 14 + 46, y - 24, CREAM, 2, 0.8)
+
+
 def draw_sofa(rng):
     soft_shadow(505, 795, 415, 56)
     for x in (185, 795):
@@ -270,11 +276,10 @@ def draw_sofa(rng):
         fill_ellipse(ax, 488, 48, 16, (142, 176, 164), 0.6)
     draw_polyline([(256, 525), (262, 640), (258, 735)], SOFA_DEEP, 6)
     draw_polyline([(764, 525), (758, 640), (762, 735)], SOFA_DEEP, 6)
-    draw_claw_tear(332, 708, 112, 27, 24)
-    draw_claw_tear(392, 722, 92, 24, 24)
-    draw_claw_tear(622, 692, 72, 20, 78)
-    draw_claw_tear(188, 612, 98, 25, 66)
-    draw_claw_tear(216, 632, 80, 22, 66)
+    draw_claw_band(296, 706)
+    draw_claw_band(356, 716)
+    draw_claw_band(598, 702)
+    draw_claw_band(176, 640)
     draw_fur_tuft(540, 578, 0.8, CAT, rng)
     draw_fur_tuft(708, 640, 0.7, CAT_CREAM, rng)
     draw_fur_tuft(190, 545, 0.75, CAT, rng)
@@ -304,9 +309,6 @@ def draw_cat(rng):
     fill_polygon([(940, 612), (930, 476), (854, 554)], CAT_DARK)
     fill_polygon([(802, 586), (806, 506), (855, 550)], PINK)
     fill_polygon([(928, 586), (924, 506), (875, 550)], PINK)
-    for ex, ey, dx in ((800, 492, 16), (930, 492, -16)):
-        for s in (-1, 0, 1):
-            draw_line(ex + s * 7, ey + 12, ex + dx + s * 11, ey - 14 - abs(s) * 3, CAT_CREAM, 4)
     fill_circle(865, 645, 99, CAT)
     fill_ellipse(865, 598, 66, 44, CAT, 0.55)
     fill_polygon([(770, 660), (738, 688), (772, 704), (746, 728), (788, 738)], CAT)
@@ -322,8 +324,8 @@ def draw_cat(rng):
     for ex in (828, 902):
         fill_ellipse(ex, 650, 24, 28, (246, 240, 214))
         fill_ellipse(ex, 650, 19, 24, (96, 144, 98))
-        fill_ellipse(ex - 8, 650, 7, 19, (24, 20, 18))
-        fill_circle(ex - 13, 639, 5, (255, 255, 250))
+        fill_ellipse(ex - 3, 650, 7, 19, (24, 20, 18))
+        fill_circle(ex - 8, 639, 5, (255, 255, 250))
         draw_arc(ex, 648, 24, 27, 195, 345, CAT_STRIPE, 5)
         draw_arc(ex - 4, 612, 27, 13, 205, 335, CAT_STRIPE, 4)
     fill_polygon([(849, 689), (881, 689), (865, 707)], PINK_DARK)
